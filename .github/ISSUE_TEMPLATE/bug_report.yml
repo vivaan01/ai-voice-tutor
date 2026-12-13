@@ -1,0 +1,60 @@
+name: Bug report
+description: Something doesn't work as described in the README.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste your NVIDIA API key or the contents of `backend/.env`.**
+        Security problems go through [private reporting](https://github.com/vivaan01/ai-voice-tutor/security/advisories/new), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Load https://… (or upload a PDF about …)
+        2. Choose Hindi
+        3. Ask "…"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Loading a PDF or URL
+        - Answers (wrong, off topic, ungrounded)
+        - Guardrail (refused an on-topic question, or answered an off-topic one)
+        - Speech output or voices
+        - Avatar or lip-sync
+        - Microphone
+        - Setup or install
+        - Tests or CI
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Tutor language
+      options: [English, Hindi, Hinglish, Tamil, Not relevant]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Backend log and browser console
+      description: The `chat session=…` line from the backend terminal and any browser console errors. Check that they contain no keys.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Chrome 140, Python 3.12, Node 22, commit abc1234
+    validations:
+      required: true

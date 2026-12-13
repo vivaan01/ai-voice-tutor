@@ -1,0 +1,69 @@
+name: Test feedback
+description: You tried the tutor. Tell us how it went, good or bad.
+labels: ["test feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This helps us tune answers, languages, voices and speed. **Never paste your NVIDIA API key.**
+        Only share documents you're allowed to share.
+  - type: input
+    id: document
+    attributes:
+      label: Document
+      description: A public URL, or a short description of the PDF (topic, pages).
+      placeholder: https://react.dev/reference/react/useState
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language you used
+      multiple: true
+      options: [English, Hindi, Hinglish, Tamil]
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: How did you ask?
+      multiple: true
+      options: [Typed, Microphone]
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions and answers
+      description: What you asked, what the tutor said, and the badge it showed (From your document, From the web or Off topic).
+    validations:
+      required: true
+  - type: dropdown
+    id: accuracy
+    attributes:
+      label: Were the answers correct and on topic?
+      options: [All of them, Most of them, Some of them, None of them]
+    validations:
+      required: true
+  - type: dropdown
+    id: speech
+    attributes:
+      label: How natural did the voice and pronunciation sound?
+      options: [Natural, Understandable, Hard to understand, No audio]
+  - type: dropdown
+    id: lipsync
+    attributes:
+      label: How well did the lips match the speech?
+      options: [Well, Roughly, Poorly, Did not move]
+  - type: textarea
+    id: timing
+    attributes:
+      label: Response time
+      description: Roughly how long each answer took. The `total=…ms` value from the backend log is ideal.
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else?
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Windows 11, Chrome 140
